@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Enhancer",
+  "version": "1.0",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/*"],
+      "js": ["main.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": ["storage"]
+}
