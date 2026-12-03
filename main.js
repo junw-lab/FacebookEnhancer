@@ -43,7 +43,6 @@ async function main() {
             while (searchForTile.querySelectorAll('a[href*="/marketplace/item"]').length == 1) {
                 previous = searchForTile;
                 searchForTile = searchForTile.parentElement;
-                console.log('Loop running:', searchForTile);
             }
             if (removedListings.includes(currentValue.href)) {
                 previous.remove();
@@ -54,13 +53,12 @@ async function main() {
             * span element.
             */
             const priceSpan = innerDiv.querySelector('span');
-            if (!priceSpan.querySelector('button')) {
+            if (!priceSpan.querySelector('button') && !priceSpan.textContent.includes('View buyer')) {
                 priceSpan.appendChild(button)
             }
+            console.log(priceSpan)
 
-            // Find the tile for deletion.
-
-            console.log(priceSpan);
+   
 
         })
     }
