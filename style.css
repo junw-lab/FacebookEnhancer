@@ -1,0 +1,9 @@
+.removeListingButton {
+    background: lightgray;
+    border: none;
+    border-radius: 100%;
+    margin-left: 10px;
+}
+.removeListingButton:hover {
+    background-color: darkgray;
+}

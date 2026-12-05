@@ -25,6 +25,7 @@ async function main() {
             */
             // Create button.
             const button = document.createElement('button');
+            button.className = 'removeListingButton'
 
             button.addEventListener('click', function (event) {
                 event.preventDefault();
