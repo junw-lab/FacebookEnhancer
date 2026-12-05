@@ -1,7 +1,8 @@
 
 async function main() {
     const { removedListings = [] } = await browser.storage.local.get('removedListings');
-
+    let innerTile;
+    let outerTile;
     /*
      * Find all elements on the page which contain href, which is nested within each
      * tile.
@@ -44,6 +45,24 @@ async function main() {
                 previous = searchForTile;
                 searchForTile = searchForTile.parentElement;
             }
+            /*
+            * The div/tile that contains all the listings is overwritten each run
+            * by line 41 and does not start out as the div. Here, after it finds that
+            * tile, it will be stored in innerTile.
+            */
+            if (!innerTile || !innerTile.isConnected) {
+                innerTile = searchForTile
+                innerTile = innerTile.parentElement;
+
+                /* Innertile is now the div on the same level as the div containing 
+                 * "filters" and "notify me", which will be used to check 
+                 * against button placement so it does not create in unrelated tabs
+                */
+                innerTile = innerTile.parentElement;
+                outerTile = innerTile.parentElement
+
+            }
+
             if (removedListings.includes(currentValue.href)) {
                 previous.remove();
                 return;
@@ -53,14 +72,17 @@ async function main() {
             * span element.
             */
             const priceSpan = innerDiv.querySelector('span');
-            if (!priceSpan.querySelector('button') && !priceSpan.textContent.includes('View buyer')) {
+        
+            if (outerTile.contains(currentValue) && !priceSpan.querySelector('button'))
+                // && outerTile.textContent.includes('Filters')) 
+            { 
+            
                 priceSpan.appendChild(button)
             }
-            console.log(priceSpan)
-
-   
-
         })
+
+
+
     }
     const observer = new MutationObserver(processListings)
     const observerOptions = {
